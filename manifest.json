@@ -1,0 +1,10 @@
+{
+  "name": "Mesai Sayacı",
+  "short_name": "Mesai Sayacı",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1f2937"
+}
