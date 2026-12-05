@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4efe4">
+<link rel="manifest" href="./manifest.json">
 <title>Mesai Sayacı v7.6.2</title>
 <style>
 :root{
@@ -1911,6 +1912,17 @@ else if(fresh)setTimeout(()=>toast(t('tWelcome',{v:APP_VER}),'ot',t('tWelcomeSub
 setTimeout(()=>maybeAskRestore(false),1100);
 if(!storageOK)setTimeout(()=>toast(t('tNoStorage'),'warn',t('tNoStorageSub'),{label:t('bridgeBtn'),fn:selfDownload},10000),2000);
 })();
+</script>
+</body>
+</html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
 </script>
 </body>
 </html>
