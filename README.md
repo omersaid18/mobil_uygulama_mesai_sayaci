@@ -122,7 +122,6 @@ Users are encouraged to use the application's backup and export features to prev
 
 Backup files should be stored in a secure location. They can be restored on another device or browser using the application's import functionality.
 
-License: MIT
 
 ---
 
@@ -130,3 +129,5 @@ License: MIT
 **Application type:** Progressive Web App (PWA)  
 **Storage:** Browser localStorage  
 **Offline support:** Service Worker
+
+License: MIT
