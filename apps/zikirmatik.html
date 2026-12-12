@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Sade ve hızlı zikirmatik — geri sayım hedefleri, geri al, sıfırla, günlük/haftalık/aylık/toplam istatistikler.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Zikirmatik</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b45'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='20' y='20' width='24' height='24' rx='3'/%3E%3Crect x='20' y='20' width='24' height='24' rx='3' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%230b6b45'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('zikirmatik_2_2_0') || 'null');
+    document.documentElement.className = s && s.theme === 'dark' ? 'dark' : 'light';
+  } catch (e) {
+    document.documentElement.className = 'light';
+  }
+})();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* ============ TEMA DEĞİŞKENLERİ ============ */
+  html.light {
+    --bg1:#ffffff; --bg2:#ffffff; --bg3:#edf6f0;
+    --text:#123528; --text-dim:#3f5d50;
+    --surface:#ffffff; --surface-border:#c9d8cd;
+    --card:#ffffff; --card-border:#c9d8cd;
+    --card-hl:rgba(11,107,69,.07);
+    --accent:#0b6b45; --accent-2:#128a5c; --accent-ink:#ffffff;
+    --ornament:#0b6b45;
+    --circ1:#ffffff; --circ2:#e6f1ea;
+    --ring-track:#d5e3d9; --tick:rgba(18,53,40,.22);
+    --ripple:rgba(11,107,69,.18);
+    --danger-bg:#ffffff; --danger-border:#b02020; --danger-text:#b02020;
+    --danger-solid:#b02020;
+    --input-bg:#f2f7f3;
+    --orb1:rgba(18,138,92,.12); --orb2:rgba(18,138,92,.10);
+    --pattern-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230b6b45' stroke-width='1'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    --pattern-o:.08; --grain-o:.035;
+    --pulse-ring:rgba(11,107,69,.25); --pulse-glow:rgba(18,138,92,.4);
+    --focus-glow:rgba(11,107,69,.14);
+    --spark:#0b6b45;
+    --bar:rgba(11,107,69,.30); --bar-track:#e3ece5;
+    --shadow:0 14px 34px rgba(18,53,40,.16);
+    --track:#e3ece5; --thumb:#9dbfae;
+    color-scheme: light;
+  }
+  html.dark {
+    --bg1:#1a5d47; --bg2:#2d7a5f; --bg3:#2f8563;
+    --text:#ffffff; --text-dim:rgba(255,255,255,.9);
+    --surface:rgba(9,44,32,.42); --surface-border:rgba(255,255,255,.3);
+    --card:#1c6a50; --card-border:rgba(255,255,255,.4);
+    --card-hl:rgba(255,255,255,.12);
+    --accent:#ffffff; --accent-2:#e9f6ee; --accent-ink:#123c2d;
+    --ornament:#ffffff;
+    --circ1:#3f9a77; --circ2:#1b5a45;
+    --ring-track:rgba(255,255,255,.24); --tick:rgba(255,255,255,.32);
+    --ripple:rgba(255,255,255,.4);
+    --danger-bg:rgba(198,61,61,.32); --danger-border:rgba(255,138,128,.6); --danger-text:#ffffff;
+    --danger-solid:#c63d3d;
+    --input-bg:rgba(9,44,32,.45);
+    --orb1:rgba(255,255,255,.16); --orb2:rgba(126,226,168,.15);
+    --pattern-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    --pattern-o:.08; --grain-o:.05;
+    --pulse-ring:rgba(255,255,255,.3); --pulse-glow:rgba(255,255,255,.55);
+    --focus-glow:rgba(255,255,255,.22);
+    --spark:#ffffff;
+    --bar:rgba(255,255,255,.38); --bar-track:rgba(255,255,255,.12);
+    --shadow:0 14px 44px rgba(6,32,23,.45);
+    --track:rgba(9,44,32,.5); --thumb:rgba(255,255,255,.6);
+    color-scheme: dark;
+  }
+
+  html {
+    scrollbar-width: thin; scrollbar-color: var(--thumb) var(--track);
+    overscroll-behavior: none; font-family: var(--ui-font);
+  }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--track); }
+  ::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 8px; border: 2px solid var(--track); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  html, body { height: 100%; }
+  body {
+    font-family: var(--ui-font);
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 58%, var(--bg3) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh; min-height: 100dvh;
+    overflow-x: hidden; overflow-y: auto;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    touch-action: manipulation;
+    transition: color .35s;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--ui-font);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "locl" 1;
+    font-language-override: "TRK";
+  }
+  .tr-text {
+    font-family: var(--ui-font) !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "locl" 1 !important;
+    font-language-override: "TRK";
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-synthesis: none;
+  }
+
+  /* ============ ARKA PLAN ============ */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-1 { width: 64vmax; height: 64vmax; top: -22vmax; right: -18vmax;
+    background: radial-gradient(circle, var(--orb1) 0%, transparent 68%);
+    animation: drift1 30s ease-in-out infinite alternate; }
+  .orb-2 { width: 58vmax; height: 58vmax; bottom: -20vmax; left: -16vmax;
+    background: radial-gradient(circle, var(--orb2) 0%, transparent 68%);
+    animation: drift2 38s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(-7vmax, 6vmax) scale(1.08); } }
+  @keyframes drift2 { to { transform: translate(6vmax, -7vmax) scale(1.06); } }
+  .pattern { position: absolute; inset: 0; opacity: var(--pattern-o);
+    background-image: var(--pattern-img); background-size: 96px 96px; }
+  .grain { position: absolute; inset: 0; opacity: var(--grain-o); mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ============ YERLEŞİM ============ */
+  .app {
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100dvh;
+    max-width: 480px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding: calc(10px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom));
+  }
+  .app > * { animation: rise .55s cubic-bezier(.2,.7,.3,1) both; }
+  .app > *:nth-child(2) { animation-delay: .07s; }
+  .app > *:nth-child(3) { animation-delay: .14s; }
+  .app > *:nth-child(4) { animation-delay: .21s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ============ BAŞLIK ============ */
+  header { display: flex; align-items: center; gap: 8px; padding: 4px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .star { width: 26px; height: 26px; flex: none; color: var(--ornament); filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+  html.light .star { filter: drop-shadow(0 1px 3px rgba(11,107,69,.35)); }
+  h1 { font-size: 21px; font-weight: 800; letter-spacing: .6px; line-height: 1.1; }
+  .subtitle { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+  .head-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--surface-border);
+    color: var(--text); cursor: pointer; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .12s, background .2s;
+  }
+  .icon-btn:active { transform: scale(.9); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  html.dark .i-sun { display: none; } html.light .i-moon { display: none; }
+  #soundBtn .i-off { display: none; } #soundBtn.off .i-on { display: none; } #soundBtn.off .i-off { display: block; }
+  #soundBtn.off { opacity: .75; }
+
+  /* ============ HEDEF ÇİPLERİ ============ */
+  .targets { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding: 4px 0 8px; }
+  .chip {
+    min-height: 40px; padding: 8px 15px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--surface-border);
+    color: var(--text); font-size: 14px; font-weight: 600; font-family: var(--ui-font);
+    cursor: pointer; transition: transform .15s, background .2s, box-shadow .2s;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip:active { transform: scale(.94); }
+  .chip.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-ink); border-color: transparent; font-weight: 800;
+    transform: scale(1.05); box-shadow: 0 3px 14px rgba(0,0,0,.22);
+  }
+  .chip-inf { font-size: 17px; line-height: 1; padding: 8px 16px; }
+
+  /* ============ SAYAÇ ============ */
+  .counter-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 8px 0; }
+  .counter {
+    position: relative; container-type: size;
+    width: min(78vw, 42vh, 330px); width: min(78vw, 42dvh, 330px);
+    min-width: 232px; aspect-ratio: 1; border-radius: 50%;
+    border: none; cursor: pointer; font-family: var(--ui-font); color: var(--text);
+    background: radial-gradient(circle at 32% 28%, var(--circ1), var(--circ2) 78%);
+    box-shadow: var(--shadow), inset 0 2px 10px rgba(255,255,255,.12), inset 0 -8px 22px rgba(0,0,0,.18);
+    transition: transform .08s;
+    touch-action: manipulation;
+  }
+  .counter:active { transform: scale(.965); }
+  .counter.complete { animation: glowPulse .8s ease; }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: var(--shadow), inset 0 2px 10px rgba(255,255,255,.12), inset 0 -8px 22px rgba(0,0,0,.18); }
+    45% { box-shadow: 0 0 0 16px var(--pulse-ring), 0 0 60px var(--pulse-glow), inset 0 2px 10px rgba(255,255,255,.12); }
+  }
+  .ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ring circle { fill: none; }
+  .ring .track { stroke: var(--ring-track); stroke-width: 9; }
+  .ring .ticks { stroke: var(--tick); stroke-width: 5; stroke-dasharray: .14 .86; }
+  .ring .fill { stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round;
+    transform: rotate(-90deg); transform-origin: 150px 150px;
+    transition: stroke-dashoffset .3s ease; }
+  .ring .fill.flash { animation: ringFlash .6s ease; }
+  @keyframes ringFlash { 50% { stroke-width: 14; } }
+  .s1 { stop-color: var(--accent); } .s2 { stop-color: var(--accent-2); }
+
+  .readout { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; padding: 12%; }
+  .count-number {
+    font-size: clamp(54px, 19vw, 86px); font-size: 27cqi;
+    font-weight: 800; line-height: 1; color: var(--accent);
+    font-variant-numeric: tabular-nums; letter-spacing: -1px;
+    text-shadow: 0 3px 14px rgba(0,0,0,.28);
+  }
+  html.light .count-number { text-shadow: none; }
+  .count-label { font-size: 15px; font-size: 5cqi; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px; color: var(--text); }
+  .count-sub { font-size: 12.5px; font-size: 4.2cqi; color: var(--text-dim); margin-top: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ripples { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
+  .ripple { position: absolute; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, var(--ripple) 0%, transparent 68%);
+    transform: scale(0); animation: rip .5s ease-out forwards; }
+  @keyframes rip { to { transform: scale(1.6); opacity: 0; } }
+  .burst { position: absolute; inset: 0; pointer-events: none; }
+  .spark { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--spark); box-shadow: 0 0 12px var(--spark); }
+
+  /* ============ İSTATİSTİK ÖZETİ ============ */
+  .stats { display: flex; gap: 10px; }
+  .stat {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: var(--surface); border: 1px solid var(--surface-border);
+    border-radius: 14px; padding: 8px 14px; min-width: 116px;
+    font-family: var(--ui-font); color: var(--text); cursor: pointer;
+    transition: transform .12s;
+  }
+  .stat:active { transform: scale(.95); }
+  .stat-num { font-size: 19px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  html.light .stat-num { color: var(--text); }
+  .stat-lbl {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--text-dim); white-space: nowrap;
+  }
+  .stat-lbl svg { width: 11px; height: 11px; opacity: .8; flex: none; }
+  .stat-sub { font-size: 10.5px; font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .stat-sub b { color: var(--accent); font-weight: 800; }
+  html.light .stat-sub b { color: var(--accent); }
+
+  /* ============ KONTROLLER ============ */
+  .controls { display: flex; gap: 10px; margin-top: auto; padding-top: 12px; }
+  .ctrl-btn {
+    flex: 1; min-height: 52px; border-radius: 15px; font-family: var(--ui-font);
+    font-size: 15.5px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .12s, opacity .2s;
+  }
+  .ctrl-btn:active { transform: scale(.96); }
+  .ctrl-btn svg { width: 19px; height: 19px; }
+  .btn-undo { background: var(--surface); border: 1px solid var(--surface-border); color: var(--text); }
+  .btn-undo:disabled { opacity: .42; cursor: default; transform: none; }
+  .btn-reset { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
+  .w-full { width: 100%; }
+  .hint { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--text-dim); padding: 10px 0 2px; }
+  .version {
+    display: block; margin: 0 auto; background: none; border: none;
+    color: var(--text-dim); font-family: var(--ui-font); font-size: 11px; font-weight: 600;
+    letter-spacing: .6px; padding: 6px 12px; cursor: pointer; opacity: .85;
+    transition: opacity .15s;
+  }
+  .version:active { opacity: 1; }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; z-index: 60;
+    transform: translateX(-50%) translateY(-160%);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink);
+    padding: 12px 20px; border-radius: 18px; font-size: 13.5px; font-weight: 700; line-height: 1.45;
+    box-shadow: 0 8px 28px rgba(0,0,0,.3); max-width: min(92vw, 380px); text-align: center;
+    transition: transform .38s cubic-bezier(.2,.8,.3,1.1); pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .undo-toast {
+    position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; z-index: 70;
+    transform: translateX(-50%) translateY(160%);
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--card-border); color: var(--text);
+    padding: 12px 14px 12px 18px; border-radius: 16px; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 10px 34px rgba(0,0,0,.35); max-width: min(92vw, 400px);
+    transition: transform .35s cubic-bezier(.2,.8,.3,1.1);
+  }
+  .undo-toast.show { transform: translateX(-50%) translateY(0); }
+  .undo-btn {
+    flex: none; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-ink); border: none; border-radius: 10px;
+    padding: 9px 14px; font-family: var(--ui-font); font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .undo-btn:active { transform: scale(.95); }
+
+  /* ============ MODALLAR ============ */
+  .overlay {
+    position: fixed; inset: 0; z-index: 50; padding: 22px;
+    background: rgba(5,26,19,.6); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .22s;
+  }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+  .modal {
+    width: 100%; max-width: 340px; background: var(--card);
+    border: 1px solid var(--card-border); border-radius: 22px;
+    padding: 26px 22px 20px; text-align: center; color: var(--text);
+    box-shadow: 0 18px 60px rgba(0,0,0,.4);
+    transform: scale(.88) translateY(10px); transition: transform .22s cubic-bezier(.2,.8,.3,1.1);
+  }
+  .overlay.show .modal { transform: none; }
+  .modal-icon {
+    width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--surface-border);
+    display: flex; align-items: center; justify-content: center; color: var(--accent);
+  }
+  .modal-icon svg { width: 26px; height: 26px; }
+  .modal h2 { font-size: 18.5px; font-weight: 800; margin-bottom: 7px; }
+  .modal p { font-size: 14px; line-height: 1.5; color: var(--text-dim); margin-bottom: 18px; }
+  .modal-btns { display: flex; gap: 10px; }
+  .m-btn {
+    flex: 1; min-height: 48px; border-radius: 13px; font-family: var(--ui-font);
+    font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .12s;
+    text-transform: none; letter-spacing: normal;
+  }
+  .m-btn:active { transform: scale(.95); }
+  .m-cancel { background: var(--surface); border: 1px solid var(--surface-border); color: var(--text); }
+  .m-danger { background: var(--danger-solid); border: 1px solid var(--danger-solid); color: #fff; }
+  .m-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: var(--accent-ink); }
+  .target-input {
+    width: 100%; min-height: 58px; margin-bottom: 6px; text-align: center;
+    font-family: var(--ui-font); font-size: 26px; font-weight: 800; color: var(--text);
+    background: var(--input-bg); border: 2px solid var(--surface-border); border-radius: 14px;
+    outline: none; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .target-input::-webkit-inner-spin-button, .target-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .target-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--focus-glow); }
+  .input-error { min-height: 18px; font-size: 12.5px; font-weight: 600; color: #ff9d94; margin-bottom: 10px; }
+  html.light .input-error { color: #b02020; }
+  .shake { animation: shake .35s ease; }
+  @keyframes shake { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+
+  /* ============ İSTATİSTİK SAYFASI ============ */
+  .sheet-overlay { align-items: flex-end; padding: 0; }
+  .sheet {
+    width: min(100%, 480px); max-height: 90dvh;
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--card-border); border-bottom: none;
+    border-radius: 24px 24px 0 0; color: var(--text);
+    box-shadow: 0 -14px 50px rgba(0,0,0,.35);
+    transform: translateY(102%); transition: transform .3s cubic-bezier(.2,.8,.3,1);
+  }
+  .overlay.show .sheet { transform: none; }
+  .sheet-handle { width: 42px; height: 4px; border-radius: 4px; background: var(--surface-border); margin: 10px auto 0; flex: none; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 8px; flex: none; }
+  .sheet-head h2 { font-size: 19px; font-weight: 800; letter-spacing: .4px; }
+  .sheet-body {
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--thumb) var(--track);
+    padding: 4px 18px calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .period-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .p-card {
+    background: var(--surface); border: 1px solid var(--surface-border);
+    border-radius: 16px; padding: 13px 14px;
+  }
+  .p-card.hl { background: var(--card-hl); border-color: var(--accent); }
+  .p-lbl { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: var(--text-dim); }
+  .p-lbl svg { width: 14px; height: 14px; flex: none; }
+  .p-num { font-size: 27px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.15; margin-top: 5px; }
+  html.light .p-num { color: var(--text); }
+  .p-card.hl .p-num { color: var(--accent); }
+  .p-sub { font-size: 12px; font-weight: 600; color: var(--text-dim); margin-top: 1px; }
+
+  .chart-card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 16px; padding: 14px; }
+  .chart-card h3 { font-size: 12px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+  .chart { display: flex; gap: 8px; height: 150px; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .col .val { font-size: 11px; font-weight: 800; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .bar-wrap { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center;
+    background: var(--bar-track); border-radius: 8px; }
+  .bar { width: 100%; max-width: 30px; height: 0%; min-height: 3px; border-radius: 8px;
+    background: var(--bar); transition: height .55s cubic-bezier(.2,.7,.3,1); }
+  .col.today .bar { background: linear-gradient(180deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px var(--pulse-glow); }
+  .col.today .val { color: var(--accent); }
+  .col .day { font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--text-dim); }
+  .col.today .day { color: var(--text); }
+  .chart-note { font-size: 12px; font-weight: 600; color: var(--text-dim); margin-top: 10px; text-align: center; }
+
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .mini-num { font-size: 18px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  html.light .mini-num { color: var(--text); }
+  .mini-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: var(--text-dim); margin-top: 2px; }
+  .mini-sub { font-size: 10.5px; font-weight: 600; color: var(--text-dim); }
+
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-height: 620px) {
+    .counter { width: min(60vw, 34dvh, 280px); min-width: 170px; }
+    .stats { gap: 8px; } .stat { padding: 6px 10px; min-width: 100px; }
+    .subtitle { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="pattern"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="app" id="appRoot">
+    <header>
+      <div class="brand">
+        <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/>
+          <rect x="5.5" y="5.5" width="13" height="13" rx="1.5" transform="rotate(45 12 12)"/>
+          <circle cx="12" cy="12" r="3" fill="var(--bg1)"/>
+        </svg>
+        <div>
+          <h1>Zikirmatik</h1>
+          <div class="subtitle">Hedefini seç ya da sınırsız say</div>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button class="icon-btn" id="statsBtn" aria-label="İstatistikleri aç">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 20V12"/><path d="M12 20V5"/><path d="M19 20v-6"/><path d="M3 20h18"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="soundBtn" aria-label="Sesi kapat" aria-pressed="true">
+          <svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+            <path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.6 6.4a8 8 0 0 1 0 11.2"/>
+          </svg>
+          <svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+            <path d="M16.5 9.5l5 5"/><path d="M21.5 9.5l-5 5"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" aria-label="Yeşil temaya geç">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/>
+          </svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="targets" id="targetRow" role="group" aria-label="Geri sayım hedefi seç">
+      <button class="chip" data-target="33">33</button>
+      <button class="chip" data-target="99">99</button>
+      <button class="chip" data-target="100">100</button>
+      <button class="chip" data-target="500">500</button>
+      <button class="chip" data-target="1000">1000</button>
+      <button class="chip chip-inf" data-target="0" aria-label="Sınırsız mod">∞</button>
+      <button class="chip tr-text" id="customChip" data-custom="1" lang="tr">Özel</button>
+    </nav>
+
+    <section class="counter-zone">
+      <button class="counter" id="tapBtn" aria-label="Say. Toplam 0.">
+        <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop class="s1" offset="0"/><stop class="s2" offset="1"/>
+            </linearGradient>
+          </defs>
+          <circle class="ticks" cx="150" cy="150" r="126" pathLength="60"/>
+          <circle class="track" cx="150" cy="150" r="140"/>
+          <circle class="fill" id="ringFill" cx="150" cy="150" r="140"/>
+        </svg>
+        <div class="readout">
+          <div class="count-number" id="countNum">0</div>
+          <div class="count-label" id="countLabel">Toplam</div>
+          <div class="count-sub" id="countSub">Sınırsız mod</div>
+        </div>
+        <div class="ripples" id="ripples" aria-hidden="true"></div>
+        <div class="burst" id="burstLayer" aria-hidden="true"></div>
+      </button>
+
+      <div class="stats">
+        <button type="button" class="stat" id="statToday" aria-label="İstatistikleri aç">
+          <span class="stat-num" id="pillTotal">0</span>
+          <span class="stat-lbl">İstatistikler
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+          <span class="stat-sub">bugün <b id="pillToday">+0</b></span>
+        </button>
+        <button type="button" class="stat" id="statRounds" aria-label="Bugün biten tur. İstatistikleri aç.">
+          <span class="stat-num" id="roundsNum">0</span>
+          <span class="stat-lbl">Biten tur
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+          <span class="stat-sub">bugün</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="controls">
+        <button class="ctrl-btn btn-undo" id="undoBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 5 3 10l5 5"/><path d="M3 10h11a6 6 0 0 1 0 12h-4"/>
+          </svg>
+          Geri Al
+        </button>
+        <button class="ctrl-btn btn-reset" id="resetBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.3h-4.3"/>
+          </svg>
+          Sıfırla
+        </button>
+      </div>
+      <div class="hint" id="hintText">Her dokunuş +1 sayar • Sınırsız</div>
+      <button type="button" class="version" id="versionBtn" aria-label="Sürüm bilgisi">sürüm</button>
+    </footer>
+  </main>
+
+  <!-- Sıfırlama onayı -->
+  <div class="overlay" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-hidden="true">
+    <div class="modal" lang="tr">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.3h-4.3"/>
+        </svg>
+      </div>
+      <h2 id="resetTitle">Sıfırlansın mı?</h2>
+      <p>Sayaç 0'a döner ve seçili hedef kaldırılır.<br>İstatistikler korunur.</p>
+      <div class="modal-btns">
+        <button class="m-btn m-cancel tr-text" id="resetCancel" lang="tr">Vazgeç</button>
+        <button class="m-btn m-danger tr-text" id="resetConfirm" data-autofocus lang="tr">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Özel hedef -->
+  <div class="overlay" id="customModal" role="dialog" aria-modal="true" aria-labelledby="customTitle" aria-hidden="true">
+    <div class="modal" lang="tr">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/>
+        </svg>
+      </div>
+      <h2 id="customTitle">Özel hedef</h2>
+      <p>1 – 99.999 arasında bir sayı gir,<br>geri sayım hemen başlasın.</p>
+      <form id="customForm" novalidate>
+        <input class="target-input" id="customInput" type="number" inputmode="numeric" min="1" max="99999" step="1" data-autofocus aria-label="Özel hedef sayısı">
+        <div class="input-error" id="customError" role="alert"></div>
+        <div class="modal-btns">
+          <button type="button" class="m-btn m-cancel tr-text" id="customCancel" lang="tr">Vazgeç</button>
+          <button type="submit" class="m-btn m-primary tr-text" id="customStart" lang="tr">Ba&#x015F;lat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- İstatistikler -->
+  <div class="overlay sheet-overlay" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle" aria-hidden="true">
+    <div class="sheet" lang="tr">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="statsTitle">İstatistikler</h2>
+        <button class="icon-btn" id="statsClose" data-autofocus aria-label="Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="period-grid">
+          <div class="p-card">
+            <div class="p-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Bugün</div>
+            <div class="p-num" id="stToday">0</div>
+            <div class="p-sub"><span id="stTodayR">0</span> tur tamamlandı</div>
+          </div>
+          <div class="p-card">
+            <div class="p-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bu hafta</div>
+            <div class="p-num" id="stWeek">0</div>
+            <div class="p-sub"><span id="stWeekR">0</span> tur tamamlandı</div>
+          </div>
+          <div class="p-card">
+            <div class="p-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="0.7" fill="currentColor"/><circle cx="12" cy="14.5" r="0.7" fill="currentColor"/><circle cx="15.5" cy="14.5" r="0.7" fill="currentColor"/></svg>Bu ay</div>
+            <div class="p-num" id="stMonth">0</div>
+            <div class="p-sub"><span id="stMonthR">0</span> tur tamamlandı</div>
+          </div>
+          <div class="p-card hl">
+            <div class="p-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Toplam</div>
+            <div class="p-num" id="stTotal">0</div>
+            <div class="p-sub"><span id="stTotalR">0</span> tur tamamlandı</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Son 7 gün</h3>
+          <div class="chart" id="chartBars" role="img" aria-label="Son 7 günün zikir sayıları"></div>
+          <div class="chart-note" id="chartNote"></div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini"><div class="mini-num" id="msStreak">0</div><div class="mini-lbl">Gün serisi</div></div>
+          <div class="mini"><div class="mini-num" id="msBest">—</div><div class="mini-lbl">En yoğun gün</div><div class="mini-sub" id="msBestDate"></div></div>
+          <div class="mini"><div class="mini-num" id="msActive">0</div><div class="mini-lbl">Aktif gün</div></div>
+        </div>
+
+        <button class="ctrl-btn btn-reset w-full" id="statsResetBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/>
+          </svg>
+          İstatistikleri sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- İstatistik silme onayı -->
+  <div class="overlay" id="statsResetModal" role="dialog" aria-modal="true" aria-labelledby="statsResetTitle" aria-hidden="true">
+    <div class="modal" lang="tr">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/>
+        </svg>
+      </div>
+      <h2 id="statsResetTitle">İstatistikler silinsin mi?</h2>
+      <p>Tüm gün kayıtları silinir.<br>Sayaç ve hedef etkilenmez. Silindikten sonra kısa süre geri alabilirsin.</p>
+      <div class="modal-btns">
+        <button class="m-btn m-cancel tr-text" id="statsResetCancel" lang="tr">Vazgeç</button>
+        <button class="m-btn m-danger tr-text" id="statsResetConfirm" data-autofocus lang="tr">Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="undo-toast" id="undoToast" role="status">
+    <span id="undoText">İstatistikler silindi.</span>
+    <button class="undo-btn tr-text" id="undoAction" lang="tr">Geri Al</button>
+  </div>
+  <noscript><p style="position:fixed;inset:auto 0 0;padding:14px;text-align:center;background:#c63d3d;color:#fff;font-weight:700;z-index:99">Bu uygulama için JavaScript gereklidir.</p></noscript>
+
+<script>
+(() => {
+  'use strict';
+  const APP_VERSION = '2.4.1';
+  const $ = id => document.getElementById(id);
+  const KEY = 'zikirmatik_2_2_0';
+  const LEGACY_KEYS = ['zikirmatik_white_v1', 'zikirmatik_final_v1', 'zikirmatik_v5', 'zikirmatik_v4', 'zikirmatik_v3'];
+  const PRESETS = [33, 99, 100, 500, 1000];
+  const DAY_NAMES = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('tr-TR');
+  const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const keyOf = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const todayKey = () => keyOf(new Date());
+  const parseKey = k => { const p = k.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); };
+  const validKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k);
+
+  /* ---------- Durum ve geçmiş ---------- */
+  function fresh() { return { count: 0, target: 0, custom: 0, theme: 'light', sound: true, version: APP_VERSION, history: {} }; }
+  function sanitize(s) {
+    const b = fresh();
+    b.count = num(s.count); b.target = Math.min(num(s.target), 99999); b.custom = Math.min(num(s.custom), 99999);
+    if (b.target > 0) b.count = Math.min(b.count, b.target);
+    b.theme = s.theme === 'dark' ? 'dark' : 'light';
+    b.sound = s.sound !== false;
+    if (s.history && typeof s.history === 'object') {
+      for (const k in s.history) {
+        if (!validKey(k)) continue;
+        const v = s.history[k] || {};
+        const t = num(v.t != null ? v.t : v.total), r = num(v.r != null ? v.r : v.rounds);
+        if (t > 0 || r > 0) b.history[k] = { t, r };
+      }
+    } else if (s.daily && validKey(s.daily.date || '')) {
+      const t = num(s.daily.total), r = num(s.daily.rounds);
+      if (t > 0 || r > 0) b.history[s.daily.date] = { t, r };
+    }
+    return b;
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return sanitize(JSON.parse(raw));
+      for (const k of LEGACY_KEYS) {
+        const old = localStorage.getItem(k);
+        if (old) { const s = JSON.parse(old); return sanitize(s); }
+      }
+    } catch (e) {}
+    return fresh();
+  }
+  let state = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  save();
+
+  const entry = k => state.history[k] || { t: 0, r: 0 };
+  function ensureEntry(k) { if (!state.history[k]) state.history[k] = { t: 0, r: 0 }; return state.history[k]; }
+  function sumKeys(keys) { let t = 0, r = 0; for (const k of keys) { const e = entry(k); t += e.t; r += e.r; } return { t, r }; }
+  function weekKeys() { const n = new Date(), dow = (n.getDay()+6)%7, a = []; for (let i = 0; i <= dow; i++) { const d = new Date(n); d.setDate(n.getDate()-i); a.push(keyOf(d)); } return a; }
+  function monthKeys() { const n = new Date(), a = []; for (let d = 1; d <= n.getDate(); d++) a.push(keyOf(new Date(n.getFullYear(), n.getMonth(), d))); return a; }
+  function computeStats() {
+    const today = entry(todayKey());
+    const week = sumKeys(weekKeys()), month = sumKeys(monthKeys()), total = sumKeys(Object.keys(state.history));
+    const last7 = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate()-i); const k = keyOf(d); last7.push({ k, label: DAY_NAMES[d.getDay()], t: entry(k).t, isToday: i === 0 }); }
+    let streak = 0; const d = new Date();
+    if (entry(keyOf(d)).t === 0) d.setDate(d.getDate()-1);
+    while (entry(keyOf(d)).t > 0 && streak < 3650) { streak++; d.setDate(d.getDate()-1); }
+    let best = { t: 0, k: '' }, active = 0;
+    for (const k in state.history) { const e = state.history[k]; if (e.t > 0) active++; if (e.t > best.t) best = { t: e.t, k }; }
+    return { today, week, month, total, last7, streak, best, active };
+  }
+
+  /* ---------- Elemanlar ---------- */
+  const tapBtn = $('tapBtn'), ringFill = $('ringFill'), countNum = $('countNum'),
+        countLabel = $('countLabel'), countSub = $('countSub'), hintText = $('hintText'),
+        pillTotal = $('pillTotal'), pillToday = $('pillToday'), roundsNum = $('roundsNum'),
+        statToday = $('statToday'), statRounds = $('statRounds'),
+        undoBtn = $('undoBtn'), resetBtn = $('resetBtn'),
+        themeBtn = $('themeBtn'), soundBtn = $('soundBtn'), statsBtn = $('statsBtn'),
+        targetRow = $('targetRow'), customChip = $('customChip'),
+        toast = $('toast'), appRoot = $('appRoot'), versionBtn = $('versionBtn'),
+        resetModal = $('resetModal'), customModal = $('customModal'),
+        statsModal = $('statsModal'), statsResetModal = $('statsResetModal'),
+        customForm = $('customForm'), customInput = $('customInput'), customError = $('customError'),
+        chartBars = $('chartBars'), chartNote = $('chartNote'),
+        undoToast = $('undoToast'), undoAction = $('undoAction');
+
+  versionBtn.textContent = 'sürüm ' + APP_VERSION;
+
+  const C = 2 * Math.PI * 140;
+  ringFill.style.strokeDasharray = C;
+  ringFill.style.strokeDashoffset = C;
+  ringFill.addEventListener('animationend', () => ringFill.classList.remove('flash'));
+
+  /* ---------- Ses ---------- */
+  let actx = null, master = null;
+  function audio() {
+    if (!state.sound) return null;
+    try {
+      if (!actx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        actx = new AC(); master = actx.createGain(); master.gain.value = .5; master.connect(actx.destination);
+      }
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function note(ctx, freq, at, dur, vol, type, slide) {
+    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .03);
+  }
+  const sTick = () => { const c = audio(); if (c) note(c, 1500, 0, .05, .16, 'sine', 720); };
+  const sUndo = () => { const c = audio(); if (c) note(c, 540, 0, .07, .12, 'sine', 330); };
+  const sChip = () => { const c = audio(); if (c) note(c, 920, 0, .045, .1, 'sine', 620); };
+  const sDone = () => { const c = audio(); if (!c) return; [[523.25,0],[659.25,.12],[783.99,.24]].forEach(([f,d]) => note(c, f, d, .34, .13)); };
+  const vibrate = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+
+  let wakeLock = null, wakeTried = false;
+  async function keepAwake() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+
+  /* ---------- Görsel geri bildirim ---------- */
+  function ripple(x, y) {
+    if (RM) return;
+    const r = tapBtn.getBoundingClientRect(), size = r.width * .95;
+    const cx = (x == null ? r.left + r.width/2 : x) - r.left;
+    const cy = (y == null ? r.top + r.height/2 : y) - r.top;
+    const el = document.createElement('span');
+    el.className = 'ripple';
+    el.style.width = el.style.height = size + 'px';
+    el.style.left = (cx - size/2) + 'px'; el.style.top = (cy - size/2) + 'px';
+    $('ripples').appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+  function pop() { if (RM || !countNum.animate) return; countNum.animate([{ transform: 'scale(1.09)' }, { transform: 'scale(1)' }], { duration: 140, easing: 'ease-out' }); }
+  function burst() {
+    if (RM || !Element.prototype.animate) return;
+    const layer = $('burstLayer');
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('i'); p.className = 'spark'; layer.appendChild(p);
+      const a = (i/12)*Math.PI*2, d = 95 + Math.random()*55;
+      p.animate([
+        { transform: 'translate(-50%,-50%) translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(-50%,-50%) translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.15)`, opacity: 0 }
+      ], { duration: 680 + Math.random()*320, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
+    }
+  }
+  let toastTimer = null;
+  function showToast(msg, ms) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), ms || 2500); }
+
+  /* ---------- Çizim ---------- */
+  let wasComplete = false;
+  function setRing(frac, instant) {
+    frac = Math.max(0, Math.min(1, frac));
+    if (instant) ringFill.style.transition = 'none';
+    ringFill.style.strokeDashoffset = C * (1 - frac);
+    if (instant) { ringFill.getBoundingClientRect(); ringFill.style.transition = ''; }
+  }
+  function render(instant) {
+    const t = state.target, c = state.count;
+    const complete = t > 0 && c >= t;
+    const remaining = t > 0 ? Math.max(0, t - c) : 0;
+
+    document.documentElement.className = state.theme;
+    document.querySelector('meta[name="theme-color"]').content = state.theme === 'dark' ? '#1a5d47' : '#ffffff';
+    themeBtn.setAttribute('aria-label', state.theme === 'dark' ? 'Beyaz temaya geç' : 'Yeşil temaya geç');
+    soundBtn.classList.toggle('off', !state.sound);
+    soundBtn.setAttribute('aria-pressed', String(state.sound));
+    soundBtn.setAttribute('aria-label', state.sound ? 'Sesi kapat' : 'Sesi aç');
+
+    document.querySelectorAll('.chip[data-target]').forEach(b => b.classList.toggle('active', Number(b.dataset.target) === t));
+    const customActive = t > 0 && !PRESETS.includes(t);
+    customChip.classList.toggle('active', customActive);
+    customChip.textContent = customActive ? fmt(t) : 'Özel';
+
+    const value = t > 0 ? remaining : c;
+    const str = fmt(value);
+    countNum.textContent = str;
+    const digits = str.replace(/\D/g, '').length;
+    countNum.style.fontSize = digits <= 3 ? '27cqi' : digits === 4 ? '22cqi' : '17cqi';
+
+    countLabel.textContent = complete ? 'Tamamlandı' : t > 0 ? 'Kalan' : 'Toplam';
+    countSub.textContent = complete ? 'Yeni tur için dokun' : t > 0 ? `${fmt(c)} / ${fmt(t)} tamamlandı` : 'Sınırsız mod';
+    hintText.textContent = complete ? 'Yeni tur için daireye dokun' : t > 0 ? 'Her dokunuş kalanı 1 azaltır' : 'Her dokunuş +1 sayar • Sınırsız';
+
+    const frac = complete ? 1 : t > 0 ? c / t : (c % 100) / 100;
+    setRing(frac, instant || (wasComplete && !complete));
+    tapBtn.classList.toggle('complete', complete);
+    wasComplete = complete;
+
+    const td = entry(todayKey());
+    const grand = sumKeys(Object.keys(state.history)).t;
+    pillTotal.textContent = fmt(grand);
+    pillToday.textContent = '+' + fmt(td.t);
+    roundsNum.textContent = fmt(td.r);
+    statToday.setAttribute('aria-label', `İstatistikleri aç. Toplam ${fmt(grand)} zikir, bugün ${fmt(td.t)}.`);
+    statRounds.setAttribute('aria-label', `Bugün biten tur ${fmt(td.r)}. İstatistikleri aç.`);
+    undoBtn.disabled = c === 0;
+
+    tapBtn.setAttribute('aria-label', complete ? 'Tur tamamlandı. Yeni tur başlatmak için dokun.'
+      : t > 0 ? `Say. Kalan ${remaining}. ${c} / ${t} tamamlandı.` : `Say. Toplam ${c}.`);
+  }
+
+  function renderStats() {
+    const s = computeStats();
+    $('stToday').textContent = fmt(s.today.t); $('stTodayR').textContent = fmt(s.today.r);
+    $('stWeek').textContent = fmt(s.week.t); $('stWeekR').textContent = fmt(s.week.r);
+    $('stMonth').textContent = fmt(s.month.t); $('stMonthR').textContent = fmt(s.month.r);
+    $('stTotal').textContent = fmt(s.total.t); $('stTotalR').textContent = fmt(s.total.r);
+    $('msStreak').textContent = fmt(s.streak);
+    $('msActive').textContent = fmt(s.active);
+    if (s.best.t > 0) {
+      $('msBest').textContent = fmt(s.best.t);
+      $('msBestDate').textContent = parseKey(s.best.k).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+    } else { $('msBest').textContent = '—'; $('msBestDate').textContent = ''; }
+
+    const max = Math.max(1, ...s.last7.map(d => d.t));
+    chartBars.innerHTML = '';
+    const bars = [];
+    for (const d of s.last7) {
+      const col = document.createElement('div'); col.className = 'col' + (d.isToday ? ' today' : '');
+      const val = document.createElement('div'); val.className = 'val'; val.textContent = fmt(d.t);
+      const wrap = document.createElement('div'); wrap.className = 'bar-wrap';
+      const bar = document.createElement('div'); bar.className = 'bar';
+      wrap.appendChild(bar);
+      const day = document.createElement('div'); day.className = 'day'; day.textContent = d.isToday ? 'Bugün' : d.label;
+      col.append(val, wrap, day);
+      chartBars.appendChild(col);
+      bars.push([bar, d.t === 0 ? 0 : Math.max(6, (d.t / max) * 100)]);
+    }
+    const weekSum = s.last7.reduce((a, d) => a + d.t, 0);
+    chartNote.textContent = weekSum === 0 ? 'Henüz zikir kaydı yok — saymaya başla.' : `Son 7 gün toplamı: ${fmt(weekSum)} zikir`;
+    chartBars.setAttribute('aria-label', 'Son 7 gün: ' + s.last7.map(d => `${d.label} ${d.t}`).join(', '));
+    if (RM) { bars.forEach(([b, h]) => b.style.height = h + '%'); }
+    else { requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(([b, h]) => b.style.height = h + '%'))); }
+  }
+
+  /* ---------- İşlemler ---------- */
+  function tap(x, y) {
+    if (!wakeTried) { wakeTried = true; keepAwake(); }
+    if (state.target > 0 && state.count >= state.target) state.count = 0;
+    state.count++;
+    const e = ensureEntry(todayKey()); e.t++;
+    ripple(x, y); sTick(); vibrate(18);
+    if (state.target > 0 && state.count === state.target) {
+      e.r++;
+      sDone(); vibrate([45, 70, 45, 70, 140]); burst();
+      showToast(`✓ Tur tamamlandı! Bugün ${fmt(e.r)} tur`);
+    } else if (state.target === 0 && state.count % 100 === 0) {
+      vibrate([14, 45, 14]);
+      ringFill.classList.remove('flash'); ringFill.getBoundingClientRect(); ringFill.classList.add('flash');
+      showToast(`✦ ${fmt(state.count)} zikir — Maşallah`);
+    }
+    save(); render(); pop();
+  }
+  function undo() {
+    if (state.count === 0) return;
+    const e = ensureEntry(todayKey());
+    if (state.target > 0 && state.count === state.target) e.r = Math.max(0, e.r - 1);
+    state.count--; e.t = Math.max(0, e.t - 1);
+    sUndo(); vibrate(12); save(); render();
+  }
+  function selectTarget(t) {
+    state.target = t;
+    if (t > 0) state.count = 0;
+    sChip(); vibrate(15); save(); render(true);
+  }
+  function doReset() {
+    state.count = 0; state.target = 0;
+    vibrate(25); save(); render(true); closeModal();
+    showToast('Sayaç sıfırlandı, hedef kaldırıldı');
+  }
+
+  /* ---------- İstatistik silme + geri alma ---------- */
+  let statsBackup = null, undoTimer = null;
+  function hideUndoToast() { undoToast.classList.remove('show'); clearTimeout(undoTimer); statsBackup = null; }
+  function clearStats() {
+    statsBackup = state.history;
+    state.history = {};
+    save(); render(); closeModal();
+    if (isOpen(statsModal)) renderStats();
+    undoToast.classList.add('show');
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndoToast, 6500);
+    vibrate(25);
+  }
+  undoAction.addEventListener('click', () => {
+    if (!statsBackup) { hideUndoToast(); return; }
+    state.history = statsBackup;
+    save(); render();
+    if (isOpen(statsModal)) renderStats();
+    hideUndoToast();
+    showToast('İstatistikler geri alındı');
+    vibrate(15);
+  });
+
+  /* ---------- Modal yönetimi (yığın) ---------- */
+  const stack = [];
+  const top = () => stack[stack.length - 1];
+  const isOpen = el => stack.some(l => l.el === el);
+  function openModal(el) {
+    stack.push({ el, lastFocus: document.activeElement });
+    el.classList.add('show'); el.setAttribute('aria-hidden', 'false');
+    if ('inert' in appRoot) appRoot.inert = true;
+    const f = el.querySelector('[data-autofocus]') || el.querySelector('button, input');
+    setTimeout(() => { if (top() && top().el === el && f) { f.focus(); if (f.select) f.select(); } }, 60);
+  }
+  function closeModal() {
+    const layer = stack.pop();
+    if (!layer) return;
+    layer.el.classList.remove('show'); layer.el.setAttribute('aria-hidden', 'true');
+    if ('inert' in appRoot) appRoot.inert = stack.length > 0;
+    if (layer.lastFocus && layer.lastFocus.focus) layer.lastFocus.focus();
+  }
+  [resetModal, customModal, statsModal, statsResetModal].forEach(ov =>
+    ov.addEventListener('click', e => { if (e.target === ov && top() && top().el === ov) closeModal(); }));
+
+  $('resetCancel').addEventListener('click', closeModal);
+  $('resetConfirm').addEventListener('click', doReset);
+  $('customCancel').addEventListener('click', closeModal);
+  $('statsClose').addEventListener('click', closeModal);
+  $('statsResetCancel').addEventListener('click', closeModal);
+  $('statsResetConfirm').addEventListener('click', clearStats);
+  resetBtn.addEventListener('click', () => openModal(resetModal));
+  $('statsResetBtn').addEventListener('click', () => openModal(statsResetModal));
+  function openStats() { renderStats(); openModal(statsModal); }
+  statsBtn.addEventListener('click', openStats);
+  statToday.addEventListener('click', openStats);
+  statRounds.addEventListener('click', openStats);
+
+  customChip.addEventListener('click', () => {
+    customError.textContent = '';
+    customInput.value = state.custom || (state.target > 0 && !PRESETS.includes(state.target) ? state.target : 100);
+    openModal(customModal);
+  });
+  customForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = parseInt(customInput.value, 10);
+    if (!Number.isFinite(v) || v < 1 || v > 99999) {
+      customError.textContent = 'Lütfen 1 ile 99.999 arasında bir sayı gir.';
+      customInput.classList.remove('shake'); customInput.getBoundingClientRect(); customInput.classList.add('shake');
+      customInput.focus(); return;
+    }
+    state.custom = v; selectTarget(v); closeModal();
+    showToast(`Hedef ${fmt(v)} — geri sayım başladı`);
+  });
+
+  versionBtn.addEventListener('click', () => {
+    showToast(`Zikirmatik sürüm ${APP_VERSION} • Günlük, haftalık, aylık ve toplam istatistikler. Verilerin yalnızca bu cihazda saklanır.`, 4200);
+  });
+
+  /* ---------- Olaylar ---------- */
+  let lastPointerTap = 0;
+  tapBtn.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    lastPointerTap = Date.now(); tap(e.clientX, e.clientY);
+  });
+  tapBtn.addEventListener('click', () => { if (Date.now() - lastPointerTap > 700) tap(); });
+  tapBtn.addEventListener('contextmenu', e => e.preventDefault());
+  undoBtn.addEventListener('click', undo);
+
+  targetRow.addEventListener('click', e => {
+    const b = e.target.closest('.chip[data-target]');
+    if (b) selectTarget(Number(b.dataset.target));
+  });
+  themeBtn.addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; vibrate(12); save(); render(); });
+  soundBtn.addEventListener('click', () => {
+    state.sound = !state.sound;
+    if (master) master.gain.value = state.sound ? .5 : 0;
+    if (state.sound) sTick();
+    vibrate(12); save(); render();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (stack.length) {
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      if (e.key === 'Tab') {
+        const ov = top().el;
+        const f = [...ov.querySelectorAll('button, input')].filter(el => !el.disabled);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select')) return;
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); undo(); return; }
+    if (t && t.closest && t.closest('button')) return;
+    if (e.code === 'Space') { e.preventDefault(); tap(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { render(); if (isOpen(statsModal)) renderStats(); if (wakeTried) keepAwake(); }
+  });
+
+  render(true);
+})();
+</script>
+</body>
+</html>
