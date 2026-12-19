@@ -3,41 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4efe4">
+<meta name="theme-color" content="#2563eb">
 <link rel="manifest" href="../manifest.json">
 <title>Mesai Sayacı v7.6.2</title>
 <style>
 :root{
   --vh:1vh;--pad:clamp(12px,3.6vw,20px);--gap:clamp(10px,2.8vw,16px);--r:clamp(16px,4vw,22px);
   --tap:clamp(38px,10vw,44px);--fs:clamp(13px,3.4vw,15px);
-  --bg:#f4efe4;--bg2:#e9e0cf;--surface:#fffdf8;--surface2:#f3ecdd;--overlay:#fffdf8;
-  --ink:#20303c;--muted:#5f6b74;--faint:#87929b;--line:#e0d6c2;--line2:#cfc2a8;
-  --work:#0e7c72;--work-strong:#0a5f57;--work-soft:#dff1ee;
-  --break:#c26a0a;--break-strong:#9a5207;--break-soft:#fbeed8;
-  --ot:#6d4bd6;--ot-strong:#54339f;--ot-soft:#ece7fc;--ot-deep:#54339f;
-  --ok:#1e8e4e;--ok-strong:#166b3c;--ok-soft:#e2f4e9;
+  --bg:#f1f6fd;--bg2:#e5effb;--surface:#ffffff;--surface2:#edf4fc;--overlay:#ffffff;
+  --ink:#172b4d;--muted:#52647c;--faint:#8493a8;--line:#d7e3f2;--line2:#bdcfe5;
+  --work:#2563eb;--work-strong:#1d4ed8;--work-soft:#e8f0ff;
+  --break:#3b82f6;--break-strong:#1d4ed8;--break-soft:#eaf2ff;
+  --ot:#1e40af;--ot-strong:#1e3a8a;--ot-soft:#e1eaff;--ot-deep:#1e3a8a;
+  --ok:#0891b2;--ok-strong:#0e7490;--ok-soft:#e0f7fc;
   --danger:#c93a3a;--danger-strong:#a83232;--danger-soft:#fbe7e7;
   --info:#2563eb;--info-soft:#e8effd;
-  --rest:#7c5cd6;--rest-strong:#5b3fb0;--rest-soft:#efe9fd;
-  --pw-a:#0e7c72;--pw-b:#0a5f57;--pb-a:#df8b1b;--pb-b:#c26a0a;
-  --po-a:#6d4bd6;--po-b:#54339f;--pr-a:#7c5cd6;--pr-b:#5b3fb0;
+  --rest:#60a5fa;--rest-strong:#2563eb;--rest-soft:#eaf3ff;
+  --pw-a:#2563eb;--pw-b:#1d4ed8;--pb-a:#60a5fa;--pb-b:#3b82f6;
+  --po-a:#1e40af;--po-b:#1e3a8a;--pr-a:#60a5fa;--pr-b:#2563eb;
   --p-ink:#ffffff;--p-icon:rgba(255,255,255,.18);--p-shadow:0 6px 16px rgba(31,42,50,.14);--p-edge:transparent;
-  --shadow:0 12px 32px rgba(74,58,32,.11);--scrim:rgba(38,31,20,.42);color-scheme:light;
+  --shadow:0 12px 32px rgba(30,64,120,.10);--scrim:rgba(18,35,65,.42);color-scheme:light;
 }
 [data-theme=dark]{
-  --bg:#10161f;--bg2:#171f2b;--surface:#1a2330;--surface2:#222e3d;--overlay:#1c2634;
-  --ink:#e9eef5;--muted:#a7b3c0;--faint:#718093;--line:#2c3a4b;--line2:#405166;
-  --work:#35b8aa;--work-strong:#63d5c8;--work-soft:#123c39;
-  --break:#e8a23a;--break-strong:#f4c06f;--break-soft:#3c2e15;
-  --ot:#a68bfa;--ot-strong:#c4b1ff;--ot-soft:#241d3d;--ot-deep:#4b3a86;
-  --ok:#43cf7f;--ok-strong:#8ce7b2;--ok-soft:#143524;
+  --bg:#0d1728;--bg2:#12213a;--surface:#172943;--surface2:#1d3453;--overlay:#172943;
+  --ink:#eaf2ff;--muted:#b6c8e2;--faint:#8299b8;--line:#2b4263;--line2:#3b567b;
+  --work:#60a5fa;--work-strong:#93c5fd;--work-soft:#172f52;
+  --break:#60a5fa;--break-strong:#bfdbfe;--break-soft:#1b3559;
+  --ot:#93c5fd;--ot-strong:#bfdbfe;--ot-soft:#1b3559;--ot-deep:#1e40af;
+  --ok:#22d3ee;--ok-strong:#67e8f9;--ok-soft:#123744;
   --danger:#ef6a6a;--danger-strong:#ff9c9c;--danger-soft:#3c2023;
-  --info:#78a5ff;--info-soft:#1b2b49;
-  --rest:#a68bfa;--rest-strong:#c4b1ff;--rest-soft:#241d3d;
-  --pw-a:#14544d;--pw-b:#1c6f64;--pb-a:#7a4f12;--pb-b:#916019;
-  --po-a:#3a2d68;--po-b:#4a3982;--pr-a:#3d2f6b;--pr-b:#4c3b85;
+  --info:#60a5fa;--info-soft:#1b3559;
+  --rest:#60a5fa;--rest-strong:#bfdbfe;--rest-soft:#1b3559;
+  --pw-a:#1e40af;--pw-b:#1d4ed8;--pb-a:#1e3a8a;--pb-b:#2563eb;
+  --po-a:#1e3a8a;--po-b:#1e40af;--pr-a:#1d4ed8;--pr-b:#2563eb;
   --p-ink:#e9f4f1;--p-icon:rgba(255,255,255,.10);--p-shadow:0 6px 18px rgba(0,0,0,.34);--p-edge:rgba(255,255,255,.07);
-  --shadow:0 14px 36px rgba(0,0,0,.42);--scrim:rgba(0,0,0,.58);color-scheme:dark;
+  --shadow:0 14px 36px rgba(0,0,0,.38);--scrim:rgba(0,0,0,.58);color-scheme:dark;
 }
 body[data-state=idle],body[data-state=working]{--accent:var(--work);--accent-strong:var(--work-strong);--accent-soft:var(--work-soft)}
 body[data-state=break]{--accent:var(--break);--accent-strong:var(--break-strong);--accent-soft:var(--break-soft)}
@@ -539,8 +539,8 @@ footer b{color:var(--ink)}
 @media(max-width:330px){.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-</head>
-<body data-state="idle" data-met="0" data-off="0">
+<style id="cepkit-home-style">.cepkit-home,#cepkitHome,.back{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:999999;background:#172b4d;color:#fff!important;text-decoration:none;border:0;border-radius:12px;padding:9px 13px;font:600 14px system-ui;box-shadow:0 2px 10px #0003;display:inline-flex;align-items:center;min-height:38px;box-sizing:border-box}body{scroll-padding-top:60px;padding-top:0!important}</style><script src="../assets/i18n.js"></script></head>
+<body data-state="idle" data-met="0" data-off="0"><a id="cepkitHome" class="cepkit-home" href="../index.html" aria-label="CepKit ana sayfaya dön">‹ Ana Sayfa</a>
 <div class="bg"></div>
 
 <header class="top"><div class="topin">
@@ -1906,6 +1906,11 @@ addEventListener('storage',e=>{if(e&&e.key&&/^mesai-sayaci/i.test(e.key)){load()
 
 try{localStorage.setItem('__ms','1');localStorage.removeItem('__ms');}catch(e){storageOK=false;}
 const migratedSat=load();
+// CepKit genel dil tercihini uygula; varsayılan dil Türkçedir.
+const cepkitLanguage=localStorage.getItem('cepkit-language')||'tr';
+S.settings.lang=cepkitLanguage==='en'?'en':'tr';
+LANG=S.settings.lang;
+save();
 applyStatic();renderHelp();rollover();wire();renderAll();refreshLegacyUI();lastDay=today();setInterval(tick,500);
 if(migratedSat)setTimeout(()=>toast(t('tSatUp'),'warn',satUp?t('tSatUpSub',{n:satUp}):t('tSatUpSub0'),null,9000),450);
 else if(fresh)setTimeout(()=>toast(t('tWelcome',{v:APP_VER}),'ot',t('tWelcomeSub'),null,8000),450);
