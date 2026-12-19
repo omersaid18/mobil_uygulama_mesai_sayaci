@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#2563eb">
 <meta name="description" content="Sade ve hızlı zikirmatik — geri sayım hedefleri, geri al, sıfırla, günlük/haftalık/aylık/toplam istatistikler.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Zikirmatik</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b45'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='20' y='20' width='24' height='24' rx='3'/%3E%3Crect x='20' y='20' width='24' height='24' rx='3' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%230b6b45'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='20' y='20' width='24' height='24' rx='3'/%3E%3Crect x='20' y='20' width='24' height='24' rx='3' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%232563eb'/%3E%3C/svg%3E">
 <script>
 (function () {
   try {
@@ -29,59 +29,59 @@
 
   /* ============ TEMA DEĞİŞKENLERİ ============ */
   html.light {
-    --bg1:#ffffff; --bg2:#ffffff; --bg3:#edf6f0;
-    --text:#123528; --text-dim:#3f5d50;
-    --surface:#ffffff; --surface-border:#c9d8cd;
-    --card:#ffffff; --card-border:#c9d8cd;
-    --card-hl:rgba(11,107,69,.07);
-    --accent:#0b6b45; --accent-2:#128a5c; --accent-ink:#ffffff;
-    --ornament:#0b6b45;
-    --circ1:#ffffff; --circ2:#e6f1ea;
-    --ring-track:#d5e3d9; --tick:rgba(18,53,40,.22);
-    --ripple:rgba(11,107,69,.18);
+    --bg1:#ffffff; --bg2:#ffffff; --bg3:#edf3ff;
+    --text:#172b4d; --text-dim:#52647c;
+    --surface:#ffffff; --surface-border:#cbd9ee;
+    --card:#ffffff; --card-border:#cbd9ee;
+    --card-hl:rgba(37,99,235,.07);
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-ink:#ffffff;
+    --ornament:#2563eb;
+    --circ1:#ffffff; --circ2:#e6efff;
+    --ring-track:#d6e3f7; --tick:rgba(23,43,77,.22);
+    --ripple:rgba(37,99,235,.18);
     --danger-bg:#ffffff; --danger-border:#b02020; --danger-text:#b02020;
     --danger-solid:#b02020;
-    --input-bg:#f2f7f3;
-    --orb1:rgba(18,138,92,.12); --orb2:rgba(18,138,92,.10);
-    --pattern-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230b6b45' stroke-width='1'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    --input-bg:#f1f6ff;
+    --orb1:rgba(37,99,235,.12); --orb2:rgba(37,99,235,.10);
+    --pattern-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%232563eb' stroke-width='1'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
     --pattern-o:.08; --grain-o:.035;
-    --pulse-ring:rgba(11,107,69,.25); --pulse-glow:rgba(18,138,92,.4);
-    --focus-glow:rgba(11,107,69,.14);
-    --spark:#0b6b45;
-    --bar:rgba(11,107,69,.30); --bar-track:#e3ece5;
-    --shadow:0 14px 34px rgba(18,53,40,.16);
-    --track:#e3ece5; --thumb:#9dbfae;
+    --pulse-ring:rgba(37,99,235,.25); --pulse-glow:rgba(29,78,216,.4);
+    --focus-glow:rgba(37,99,235,.14);
+    --spark:#2563eb;
+    --bar:rgba(37,99,235,.30); --bar-track:#e2ebfa;
+    --shadow:0 14px 34px rgba(23,43,77,.14);
+    --track:#e2ebfa; --thumb:#9db8df;
     color-scheme: light;
   }
   html.dark {
-    --bg1:#1a5d47; --bg2:#2d7a5f; --bg3:#2f8563;
+    --bg1:#153b70; --bg2:#1d4f91; --bg3:#2563a8;
     --text:#ffffff; --text-dim:rgba(255,255,255,.9);
-    --surface:rgba(9,44,32,.42); --surface-border:rgba(255,255,255,.3);
-    --card:#1c6a50; --card-border:rgba(255,255,255,.4);
+    --surface:rgba(10,31,61,.48); --surface-border:rgba(255,255,255,.3);
+    --card:#1c4c86; --card-border:rgba(255,255,255,.4);
     --card-hl:rgba(255,255,255,.12);
-    --accent:#ffffff; --accent-2:#e9f6ee; --accent-ink:#123c2d;
+    --accent:#ffffff; --accent-2:#dbeafe; --accent-ink:#1e3a8a;
     --ornament:#ffffff;
-    --circ1:#3f9a77; --circ2:#1b5a45;
+    --circ1:#4d8ed6; --circ2:#153b70;
     --ring-track:rgba(255,255,255,.24); --tick:rgba(255,255,255,.32);
     --ripple:rgba(255,255,255,.4);
     --danger-bg:rgba(198,61,61,.32); --danger-border:rgba(255,138,128,.6); --danger-text:#ffffff;
     --danger-solid:#c63d3d;
-    --input-bg:rgba(9,44,32,.45);
-    --orb1:rgba(255,255,255,.16); --orb2:rgba(126,226,168,.15);
+    --input-bg:rgba(10,31,61,.5);
+    --orb1:rgba(255,255,255,.16); --orb2:rgba(147,197,253,.15);
     --pattern-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
     --pattern-o:.08; --grain-o:.05;
     --pulse-ring:rgba(255,255,255,.3); --pulse-glow:rgba(255,255,255,.55);
     --focus-glow:rgba(255,255,255,.22);
     --spark:#ffffff;
     --bar:rgba(255,255,255,.38); --bar-track:rgba(255,255,255,.12);
-    --shadow:0 14px 44px rgba(6,32,23,.45);
-    --track:rgba(9,44,32,.5); --thumb:rgba(255,255,255,.6);
+    --shadow:0 14px 44px rgba(6,20,43,.45);
+    --track:rgba(10,31,61,.5); --thumb:rgba(255,255,255,.6);
     color-scheme: dark;
   }
 
   html {
     scrollbar-width: thin; scrollbar-color: var(--thumb) var(--track);
-    overscroll-behavior: none; font-family: var(--ui-font);
+    overscroll-behavior-x: auto; overscroll-behavior-y: none; font-family: var(--ui-font);
   }
   ::-webkit-scrollbar { width: 10px; }
   ::-webkit-scrollbar-track { background: var(--track); }
@@ -421,8 +421,9 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
-</head>
-<body>
+<style id="cepkit-home-style">.cepkit-home,#cepkitHome,.back{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:999999;background:#172b4d;color:#fff!important;text-decoration:none;border:0;border-radius:12px;padding:9px 13px;font:600 14px system-ui;box-shadow:0 2px 10px #0003;display:inline-flex;align-items:center;min-height:38px;box-sizing:border-box}body{scroll-padding-top:60px;padding-top:0!important}</style><script src="../assets/i18n.js"></script></head>
+<body><a id="cepkitHome" class="cepkit-home" href="../index.html" aria-label="CepKit ana sayfaya dön">‹ Ana Sayfa</a>
+<!-- Tarayıcının doğal geri gezinme geçmişi korunur. -->
 
   <div class="bg" aria-hidden="true">
     <div class="orb orb-1"></div>
@@ -825,7 +826,7 @@
     const remaining = t > 0 ? Math.max(0, t - c) : 0;
 
     document.documentElement.className = state.theme;
-    document.querySelector('meta[name="theme-color"]').content = state.theme === 'dark' ? '#1a5d47' : '#ffffff';
+    document.querySelector('meta[name="theme-color"]').content = state.theme === 'dark' ? '#153b70' : '#2563eb';
     themeBtn.setAttribute('aria-label', state.theme === 'dark' ? 'Beyaz temaya geç' : 'Yeşil temaya geç');
     soundBtn.classList.toggle('off', !state.sound);
     soundBtn.setAttribute('aria-pressed', String(state.sound));
@@ -874,7 +875,7 @@
     $('msActive').textContent = fmt(s.active);
     if (s.best.t > 0) {
       $('msBest').textContent = fmt(s.best.t);
-      $('msBestDate').textContent = parseKey(s.best.k).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+      $('msBestDate').textContent = parseKey(s.best.k).toLocaleDateString(localStorage.getItem('cepkit-language') === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'short' });
     } else { $('msBest').textContent = '—'; $('msBestDate').textContent = ''; }
 
     const max = Math.max(1, ...s.last7.map(d => d.t));
