@@ -1,171 +1,207 @@
 # CepKit
 
-**Günlük kullanım için modüler mini uygulamalar.**
+**Developer:** Ömer Said Aydın  
+**Platform:** Progressive Web App (PWA)
 
-CepKit, farklı amaçlara yönelik pratik mini uygulamaları tek bir platformda bir araya getiren modüler bir Aşamalı Web Uygulamasıdır (PWA). Mobil cihazlarda ve masaüstü tarayıcılarda kullanılabilir.
-
-## Uygulamalar
-
-### 1. Mesai Sayacı
-
-Çalışma sürelerini takip etmek ve mesai kayıtlarını yönetmek için geliştirilmiş bir uygulamadır.
-
-### 2. Zikirmatik
-
-Farklı sayım hedefleri belirlemeye, sayım yapmaya ve istatistikleri takip etmeye imkân sağlayan dijital sayaç uygulamasıdır.
+CepKit, günlük kullanım için geliştirilen küçük web uygulamalarını tek bir platformda bir araya getirir. Mobil cihazlarda ve masaüstü bilgisayarlarda kullanılabilir. PWA teknolojisi sayesinde ana ekrana yüklenebilir ve çevrimdışı kullanım desteği sunar.
 
 ## Özellikler
 
-- **Modüler yapı:** Her uygulama ayrı bir HTML dosyasında çalışır.
-- **Çevrimdışı kullanım:** Gerekli dosyalar önbelleğe alındıktan sonra internet bağlantısı olmadan kullanılabilir.
-- **PWA desteği:** Desteklenen tarayıcılardan ana ekrana eklenebilir.
-- **Otomatik güncelleme:** Güncellemeler GitHub Pages üzerinden yayınlanır.
-- **Yerel veri saklama:** Uygulama verileri tarayıcının yerel depolama alanında tutulur.
-- **Mobil uyumlu arayüz:** Mobil cihazlar ve masaüstü tarayıcılar için tasarlanmıştır.
+- Tek bir ana sayfa üzerinden farklı uygulamalara erişim.
+- Kategorilere ayrılmış uygulama kataloğu.
+- Türkçe ve İngilizce dil desteği.
+- Açık ve koyu tema desteği.
+- Mobil ve masaüstü uyumlu arayüz.
+- PWA desteği ile ana ekrana yükleme.
+- Çevrimdışı kullanım desteği.
+- Kullanıcı verilerinin cihazın yerel depolama alanında saklanması.
 
-## Veri Saklama ve Gizlilik
+## Uygulama Kategorileri
 
-CepKit, uygulama verilerini tarayıcının `localStorage` alanında yerel olarak saklar.
+### Günlük Yaşam
+Günlük işlerini, zamanını ve planlarını tek yerden düzenle.
 
-Kullanılan veri anahtarları:
+- Mesai Sayacı
+- Alışveriş Listesi
+- Yapılacaklar Listesi
+- Gelir Gider Takibi
+- Gün Sayacı
+- Pomodoro Zamanlayıcı
 
-- Mesai Sayacı: `mesai-sayaci-v7`
-- Zikirmatik: `zikirmatik_2_2_0`
+### Sağlık ve Günlük Takip
+Günlük alışkanlıklarını ve kişisel kayıtlarını takip et.
 
-Veriler otomatik olarak sunucuya gönderilmez veya cihazlar arasında eşitlenmez. Tarayıcı ya da site verilerinin temizlenmesi kayıtların kaybolmasına neden olabilir. Bu nedenle önemli verilerin yedeklenmesi önerilir.
+- Su İçme Sayacı
+- İlaç Hatırlatıcı
+- Uyku Takipçisi
+- Kilo Takipçisi
+- Alışkanlık Takipçisi
+
+### Dini Uygulamalar
+İbadet ve dini içeriklere kolayca eriş.
+
+- Zikirmatik
+- Kur’an-ı Kerim (Hayrat okuyucusu)
+
+### Araçlar
+Günlük hesaplama ve yardımcı işlemler için.
+
+- Hesap Makinesi
+- Birim Dönüştürücü
+- Kronometre
+- Geri Sayım
+- Not Defteri
+- Şifre Üretici
+
+### Eğlence
+Boş zamanlarında oynayabileceğin oyunlar.
+
+- 2048
+- Sudoku
+- Mayın Tarlası
+- Hafıza Oyunu
+- Kelime Oyunu
+
+## Kurulum ve Kullanım
+
+1. CepKit'in GitHub Pages adresini açın.
+2. Tarayıcınızın menüsünden **Ana ekrana ekle** veya **Uygulamayı yükle** seçeneğini kullanın.
+3. CepKit'i ana ekrandaki simgesinden başlatın.
+4. Ana sayfadan istediğiniz kategoriye ve uygulamaya erişin.
+
+**Uygulama adresi:**
+
+https://omersaid18.github.io/mobil_uygulama_mesai_sayaci/
 
 ## Çevrimdışı Kullanım
 
-CepKit, Service Worker teknolojisiyle gerekli uygulama dosyalarını önbelleğe alır. İlk yükleme ve uygulama dosyalarının önbelleğe alınması için internet bağlantısı gerekir. Bu işlem tamamlandıktan sonra uygulamalar çevrimdışı kullanılabilir.
+CepKit, Progressive Web App (PWA) teknolojisini kullanır. Service Worker aracılığıyla uygulama dosyaları önbelleğe alınır. İlk yükleme ve gerekli dosyaların önbelleğe alınmasından sonra desteklenen uygulamalar internet bağlantısı olmadan kullanılabilir.
 
-## Kurulum
+Harici internet kaynaklarına bağlı içerikler çevrimdışı çalışmayabilir.
 
-Uygulamaya aşağıdaki bağlantı üzerinden erişilebilir:
+## Veri ve Gizlilik
 
-https://omersaid18.github.io/mobil_uygulama_mesai_sayaci/
+- Uygulama verileri cihazın tarayıcı depolama alanında saklanır.
+- Veriler otomatik olarak bir sunucuya gönderilmez.
+- Farklı cihazlar arasında otomatik veri senkronizasyonu bulunmaz.
+- Tarayıcı verilerinin silinmesi, uygulama kayıtlarının kaybolmasına neden olabilir.
+- Uygulamanın verileri kullanılan tarayıcıya ve web adresine bağlıdır.
 
-Android cihazlarda desteklenen tarayıcının menüsünden **Uygulamayı yükle** veya **Ana ekrana ekle** seçeneği kullanılabilir.
+## Teknolojiler
 
-## Proje Yapısı
-
-```text
-CepKit/
-├── index.html
-├── apps/
-│   ├── mesai-sayaci.html
-│   └── zikirmatik.html
-├── assets/
-│   ├── logo.svg
-│   ├── icon-192.png
-│   └── icon-512.png
-├── manifest.json
-├── service-worker.js
-├── README.md
-└── LICENSE
-```
-
-## Platform Desteği
-
-- Web tarayıcıları
-- Android PWA
-- Yerel iOS uygulaması bu sürüme dahil değildir.
-
-## Sürüm
-
-Mevcut kararlı sürüm: **v1.0.0**
+- HTML5
+- CSS3
+- JavaScript
+- Progressive Web App (PWA)
+- Service Worker
+- Web App Manifest
+- Local Storage
 
 ## Lisans
 
-Bu proje MIT Lisansı altında yayınlanmaktadır. Ayrıntılar için `LICENSE` dosyasına bakınız.
-
-## Bağlantılar
-
-- **Canlı Uygulama:** https://omersaid18.github.io/mobil_uygulama_mesai_sayaci/
-- **GitHub Deposu:** https://github.com/omersaid18/mobil_uygulama_mesai_sayaci
+Bu proje MIT Lisansı altında yayımlanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakabilirsiniz.
 
 ---
 
-# CepKit
+# CepKit (English)
 
-**Modular mini applications for everyday use.**
+**Developer:** Ömer Said Aydın  
+**Platform:** Progressive Web App (PWA)
 
-CepKit is a modular Progressive Web App (PWA) that brings practical applications for different purposes together in one platform. It can be used on mobile devices and desktop browsers.
-
-## Applications
-
-### 1. Mesai Sayacı (Work Time Tracker)
-
-An application designed to track working hours and manage work records.
-
-### 2. Zikirmatik (Digital Counter)
-
-A digital counting application that allows users to set different counting targets, keep count, and track statistics.
+CepKit brings together small web applications designed for everyday use in a single platform. It can be used on mobile devices and desktop computers. With PWA technology, it can be installed on the home screen and supports offline usage.
 
 ## Features
 
-- **Modular architecture:** Each application runs as a separate HTML file.
-- **Offline access:** Applications can be used without an internet connection after the required files have been cached.
-- **PWA support:** Can be added to the home screen through supported browsers.
-- **Automatic updates:** Updates are published through GitHub Pages.
-- **Local data storage:** Application data is stored in the browser's local storage.
-- **Responsive interface:** Designed for mobile devices and desktop browsers.
+- Access to different applications through a single home page.
+- Categorized application catalog.
+- Turkish and English language support.
+- Light and dark themes.
+- Responsive interface for mobile and desktop devices.
+- Home screen installation through PWA support.
+- Offline usage support.
+- User data stored locally on the device.
 
-## Data Storage and Privacy
+## Application Categories
 
-CepKit stores application data locally in the browser using `localStorage`.
+### Daily Life
+Organize your daily tasks, time, and plans in one place.
 
-Data storage keys:
+- Work Hours Tracker
+- Shopping List
+- To-Do List
+- Income and Expense Tracker
+- Day Counter
+- Pomodoro Timer
 
-- Mesai Sayacı: `mesai-sayaci-v7`
-- Zikirmatik: `zikirmatik_2_2_0`
+### Health and Daily Tracking
+Track your daily habits and personal records.
 
-Data is not automatically sent to a server or synchronized between devices. Clearing browser or website data may result in the loss of stored records. Backing up important data is therefore recommended.
+- Water Intake Tracker
+- Medication Reminder
+- Sleep Tracker
+- Weight Tracker
+- Habit Tracker
 
-## Offline Usage
+### Religious Applications
+Access religious tools and content easily.
 
-CepKit uses Service Worker technology to cache the required application files. An internet connection is required for the initial loading and caching of application files. Once this process is complete, the applications can be used offline.
+- Tasbih Counter
+- Holy Quran (Hayrat Reader)
 
-## Installation
+### Tools
+Useful tools for everyday calculations and tasks.
 
-Access the application through the following link:
+- Calculator
+- Unit Converter
+- Stopwatch
+- Countdown Timer
+- Notes
+- Password Generator
+
+### Entertainment
+Games to enjoy in your free time.
+
+- 2048
+- Sudoku
+- Minesweeper
+- Memory Game
+- Word Game
+
+## Installation and Usage
+
+1. Open the CepKit GitHub Pages address.
+2. Select **Add to Home Screen** or **Install App** from your browser menu.
+3. Launch CepKit using its home screen icon.
+4. Select a category and open the application you want to use.
+
+**Application URL:**
 
 https://omersaid18.github.io/mobil_uygulama_mesai_sayaci/
 
-On Android devices, select **Install app** or **Add to Home screen** from the menu of a supported browser.
+## Offline Usage
 
-## Project Structure
+CepKit uses Progressive Web App (PWA) technology. Application files are cached through a Service Worker. After the initial loading and caching process, supported applications can be used without an internet connection.
 
-```text
-CepKit/
-├── index.html
-├── apps/
-│   ├── mesai-sayaci.html
-│   └── zikirmatik.html
-├── assets/
-│   ├── logo.svg
-│   ├── icon-192.png
-│   └── icon-512.png
-├── manifest.json
-├── service-worker.js
-├── README.md
-└── LICENSE
-```
+Content that depends on external internet resources may not be available offline.
 
-## Platform Support
+## Data and Privacy
 
-- Web browsers
-- Android PWA
-- A native iOS application is not included in this release.
+- Application data is stored in the browser's local storage on the device.
+- Data is not automatically sent to a server.
+- Automatic synchronization between different devices is not available.
+- Clearing browser data may result in the loss of application records.
+- Application data is associated with the browser and website address being used.
 
-## Version
+## Technologies
 
-Current stable release: **v1.0.0**
+- HTML5
+- CSS3
+- JavaScript
+- Progressive Web App (PWA)
+- Service Worker
+- Web App Manifest
+- Local Storage
 
 ## License
 
-This project is distributed under the MIT License. See the `LICENSE` file for details.
-
-## Links
-
-- **Live Application:** https://omersaid18.github.io/mobil_uygulama_mesai_sayaci/
-- **GitHub Repository:** https://github.com/omersaid18/mobil_uygulama_mesai_sayaci/
+This project is released under the MIT License. See the [LICENSE](LICENSE) file for details.
